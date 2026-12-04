@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lógica em Foco</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<button id="abrir" type="button">☰ Lógica em Foco: capítulos e busca</button>
+<nav id="lateral" aria-label="Navegação"><a class="brand" href="#inicio">LÓGICA EM <b>FOCO</b><small>Fundamentos e Aplicações da Lógica Matemática</small></a>
+<input id="busca" type="search" placeholder="Pesquisar conceitos" aria-label="Pesquisar conceitos"><div id="resultados" hidden></div>
+<h2>Módulos</h2><ul id="menu-mods"></ul><h2>Recursos</h2><ul id="menu-extra"></ul></nav>
+<main id="conteudo"><article id="pg-inicio"><div class="hero"><p class="theorem">p → q ≡ ¬q → ¬p</p><h1>Lógica em Foco</h1><p>Fundamentos e Aplicações da Lógica Matemática. Um curso universitário em 12 módulos, com demonstrações, tabelas-verdade, ferramentas de cálculo lógico e avaliação.</p><p class="by">Diogo Moraes e Renan Boucault</p><a class="btn" href="#modulo-1">Começar o Módulo 1</a><a class="btn" href="#ferramentas">Abrir ferramentas</a></div>
+<h2>Como estudar</h2><p>Os módulos formam uma sequência: a linguagem proposicional (1 a 4), o cálculo com equivalências e formas normais (5 a 7), a lógica de predicados (8 e 9), a argumentação e os circuitos (10 e 11) e a avaliação (12). Antes de abrir cada resolução, tente o exercício no papel e depois confira com as ferramentas.</p>
+<h2>Trilha de aprendizagem</h2><ol class="trilha" id="trilha"></ol>
+<h2>Convenções de notação</h2><p>V e F denotam os valores lógicos (1 e 0 nos circuitos). Letras p, q, r são variáveis proposicionais. O símbolo ≡ indica equivalência lógica, ⊨ consequência semântica, ⊢ derivabilidade e = igualdade entre objetos. Consideramos 0 um número natural.</p></article>
+<article id="pg-ferramentas"><header class="chead"><h1>Ferramentas</h1></header><div id="box-ferramentas"></div><p><a href="#quantificadores">Tradutor de quantificadores</a> · <a href="#modulo-11">Simulador de circuitos</a> · <a href="#modulo-8">Explorador de conjunto verdade</a> · <a href="#modulo-12">Banco de exercícios</a></p></article>
+<article id="pg-quantificadores"><h1>Tradutor de quantificadores</h1><p>Ferramentas didáticas: a leitura é gerada mecanicamente a partir da estrutura da fórmula. Os colchetes marcam o agrupamento.</p><div id="box-quant"></div></article>
+<article id="pg-glossario"><h1>Glossário de símbolos e conceitos</h1><div id="box-gloss"></div></article>
+<article id="pg-videoaulas"><h1>Videoaulas no YouTube</h1><p>Vídeos de terceiros localizados por busca na web em dezembro de 2026 e selecionados pelo título e pela descrição, sem revisão integral do conteúdo. Cada link abre no YouTube. Disponibilidade pode mudar.</p><div id="box-videos"></div></article>
+<article id="pg-referencias"><h1>Referências bibliográficas</h1><p>Dados conferidos por busca em catálogos, editoras e páginas universitárias em dezembro de 2026. Os capítulos são texto próprio; consulte estas obras para aprofundar.</p><div id="box-refs"></div></article>
+<article id="pg-modulo-1"><h2>1. O que é Lógica Matemática?</h2>
+<p>A Lógica é o estudo das condições sob as quais uma conclusão <em>se segue</em> de um conjunto de premissas. A Lógica Matemática (ou simbólica) faz esse estudo com os métodos da própria matemática: define linguagens artificiais de gramática exata, atribui significado a elas por meio de estruturas bem definidas e investiga, com teoremas, o que se pode demonstrar e o que é verdadeiro. Ela é, ao mesmo tempo, um <strong>instrumento</strong> da matemática (disciplina o raciocínio) e um <strong>objeto</strong> matemático (suas linguagens e provas são estudadas como se estudam grupos ou grafos).</p>
+<p>A distinção fundamental é entre a <em>forma</em> e o <em>conteúdo</em> de um argumento. Considere:</p>
+<div class="arg"><p>Todo múltiplo de 4 é par. 12 é múltiplo de 4. Logo, 12 é par.</p><p>Todo felino é mamífero. Mimi é um felino. Logo, Mimi é mamífero.</p></div>
+<p>Os assuntos nada têm em comum, mas a forma é a mesma:</p>
+\[\forall x\,(A(x)\to B(x)),\quad A(c)\ \vdash\ B(c).\]
+<p>Qualquer escolha de predicados \(A\), \(B\) e de indivíduo \(c\) que torne as premissas verdadeiras torna verdadeira a conclusão. É essa preservação da verdade, independente do assunto, que a lógica estuda.</p>
+<h2>2. Origem e evolução histórica</h2>
+<p><strong>Antiguidade.</strong> Aristóteles (384–322 a.C.) produziu o primeiro sistema lógico conhecido na tradição ocidental, reunido nos tratados chamados <em>Órganon</em>. Os estoicos, em especial Crisipo (séc. III a.C.), estudaram conectivos entre proposições inteiras (“se…, então”, “ou”, “não”) e identificaram esquemas como o que hoje chamamos <em>modus ponens</em>: são antecessores da lógica proposicional. Tradições lógicas independentes desenvolveram-se na Índia e na China.</p>
+<p><strong>Idade Média.</strong> Lógicos árabes, como Avicena, e latinos, como Pedro Abelardo e Guilherme de Ockham, refinaram a teoria do silogismo, da consequência e da referência dos termos.</p>
+<p><strong>Século XVII.</strong> Leibniz imaginou uma <em>characteristica universalis</em> e um <em>calculus ratiocinator</em>: uma linguagem em que disputas se resolveriam calculando.</p>
+<p><strong>Século XIX.</strong> George Boole (<em>The Mathematical Analysis of Logic</em>, 1847; <em>An Investigation of the Laws of Thought</em>, 1854) tratou a lógica como álgebra. Augustus De Morgan estudou relações e deu nome às leis de negação. Gottlob Frege, na <em>Begriffsschrift</em> (1879), criou a lógica de predicados com quantificadores, superando os limites do silogismo. Peirce chegou a ideias semelhantes sobre quantificação.</p>
+<p><strong>Século XX.</strong> Russell encontrou em 1901 o paradoxo do conjunto de todos os conjuntos que não pertencem a si mesmos; com Whitehead escreveu os <em>Principia Mathematica</em> (1910–1913). Hilbert propôs fundamentar a matemática em sistemas formais comprovadamente consistentes. Gödel demonstrou a completude da lógica de primeira ordem (1929–1930) e os teoremas da incompletude (1931). Tarski definiu rigorosamente a verdade em linguagens formais; Gentzen criou a dedução natural e o cálculo de sequentes; Church e Turing (1936) mostraram que não há algoritmo que decida a validade na lógica de primeira ordem. Shannon (1937–1938) aplicou a álgebra de Boole a circuitos, e Cook (1971) mostrou que SAT é NP-completo.</p>
+<h2>3. Aristóteles e a lógica clássica</h2>
+<p>O núcleo da lógica aristotélica é o <strong>silogismo categórico</strong>: duas premissas e uma conclusão, cada uma de uma das quatro formas abaixo, envolvendo três termos.</p>
+<div class="scroll"><table class="info"><tr><th>Tipo</th><th>Forma</th><th>Tradução moderna</th></tr>
+<tr><td>A (universal afirmativa)</td><td>Todo S é P</td><td>\(\forall x(S(x)\to P(x))\)</td></tr><tr><td>E (universal negativa)</td><td>Nenhum S é P</td><td>\(\forall x(S(x)\to\neg P(x))\)</td></tr><tr><td>I (particular afirmativa)</td><td>Algum S é P</td><td>\(\exists x(S(x)\land P(x))\)</td></tr><tr><td>O (particular negativa)</td><td>Algum S não é P</td><td>\(\exists x(S(x)\land\neg P(x))\)</td></tr></table></div>
+<p>A e O são contraditórias (cada uma é a negação da outra), assim como E e I. A lógica moderna diverge da tradicional num ponto: se não existe nenhum \(S\), “todo S é P” é verdadeira por vacuidade, e por isso não implica “algum S é P” sem a premissa adicional \(\exists x\,S(x)\).</p>
+<p>Chama-se <strong>lógica clássica</strong> a que adota a bivalência (cada proposição tem exatamente um de dois valores) e valida os princípios de identidade, não contradição e terceiro excluído. Há lógicas não clássicas (intuicionista, paraconsistente, polivalentes, modais) que alteram ou estendem esse quadro. A tradição brasileira tem contribuição de destaque na paraconsistência, com Newton da Costa.</p>
+<h2>4. Lógica formal e raciocínio matemático</h2>
+<p>O raciocínio <strong>intuitivo</strong> sugere conjecturas: ele observa padrões, usa figuras e analogias. A <strong>demonstração</strong> é uma sequência finita de afirmações em que cada uma é axioma, hipótese, resultado já provado ou consequência das anteriores por regra de inferência. A intuição diz o que tentar provar; só a demonstração garante.</p>
+<div class="ex"><h4>Exemplo: quando o padrão engana</h4><p>O polinômio \(n^2+n+41\) produz primos para \(n=0,1,\dots,39\). Quarenta casos favoráveis sugerem “sempre primo”. Mas para \(n=40\): \(40^2+40+41=40\cdot 41+41=41^2\), composto. Nenhuma quantidade finita de exemplos prova uma afirmação sobre infinitos objetos; um único contraexemplo a refuta.</p></div>
+<div class="proof"><h4>Demonstração formal: a soma de dois ímpares é par</h4><p>Sejam \(a,b\) inteiros ímpares. Por definição, existem \(k,m\in\mathbb Z\) com \(a=2k+1\) e \(b=2m+1\). Então \(a+b=2k+2m+2=2(k+m+1)\). Como \(k+m+1\in\mathbb Z\), \(a+b\) é par. Como \(a,b\) eram arbitrários, vale \(\forall a\,\forall b\,\big((I(a)\land I(b))\to P(a+b)\big)\). \(\blacksquare\)</p></div>
+<p>Repare nos passos lógicos: abrir uma definição (instanciação existencial), calcular, fechar outra definição (generalização existencial) e generalizar sobre elementos arbitrários.</p>
+<h3>Métodos de demonstração</h3>
+<ul><li><strong>Direta:</strong> supor \(P\), chegar a \(Q\).</li><li><strong>Contraposição:</strong> supor \(\neg Q\), chegar a \(\neg P\).</li><li><strong>Redução ao absurdo:</strong> supor a negação da tese e derivar uma contradição.</li><li><strong>Casos:</strong> se \(A\lor B\), provar a tese a partir de cada um.</li><li><strong>Indução:</strong> provar \(P(0)\) e \(\forall n(P(n)\to P(n+1))\).</li></ul>
+<div class="proof"><h4>Redução ao absurdo: \(\sqrt2\) é irracional</h4><p>Suponha \(\sqrt2=a/b\), fração irredutível, \(b\neq0\). Então \(a^2=2b^2\), logo \(a^2\) é par e, portanto, \(a\) é par (se \(a\) fosse ímpar, \(a^2\) seria ímpar). Escreva \(a=2c\). Então \(4c^2=2b^2\), isto é, \(b^2=2c^2\), e \(b\) também é par. Isso contradiz a irredutibilidade de \(a/b\). \(\blacksquare\)</p></div>
+<h2>5. Linguagem natural versus linguagem formal</h2>
+<p>A linguagem natural é expressiva, mas ambígua e dependente de contexto. “Vi o homem com o telescópio” admite duas análises. “Ana ou Bia virá” pode ou não excluir que venham ambas. “Todos os alunos leram um livro” pode significar um mesmo livro (\(\exists y\forall x\)) ou livros possivelmente diferentes (\(\forall x\exists y\)).</p>
+<p>Uma <strong>linguagem formal</strong> é dada por um alfabeto e por regras que determinam, sem ambiguidade, quais sequências de símbolos são expressões bem formadas. Formalizar é traduzir, escolhendo e explicitando uma leitura. A tradução ganha precisão e perde nuances como tempo, ênfase e causalidade.</p>
+<h2>6. Sintaxe e semântica</h2>
+<div class="def"><h4>Definição (linguagem proposicional)</h4><p>Dado um conjunto de variáveis \(\{p,q,r,\dots\}\), o conjunto das fórmulas bem formadas é o menor conjunto tal que: (i) toda variável é fórmula; (ii) se \(\varphi\) é fórmula, \(\neg\varphi\) é fórmula; (iii) se \(\varphi,\psi\) são fórmulas, então \((\varphi\land\psi)\), \((\varphi\lor\psi)\), \((\varphi\to\psi)\) e \((\varphi\leftrightarrow\psi)\) são fórmulas.</p></div>
+<p>A <strong>sintaxe</strong> trata só da forma: \((p\to q)\) é bem formada; \(p\to\land q\) não é. A <strong>semântica</strong> atribui significado: uma <em>valoração</em> é uma função \(v:\text{Var}\to\{V,F\}\), que se estende de modo único a todas as fórmulas pelas tabelas dos conectivos. A unicidade da extensão decorre de cada fórmula poder ser decomposta de uma só maneira (leitura única), e é provada por indução na estrutura.</p>
+<div class="proof"><h4>Exemplo de indução estrutural</h4><p><strong>Afirmação:</strong> em toda fórmula da definição acima, o número de parênteses abertos é igual ao de fechados. <strong>Base:</strong> uma variável tem zero de cada. <strong>Passo (¬):</strong> \(\neg\varphi\) não acrescenta parênteses. <strong>Passo binário:</strong> \((\varphi\ast\psi)\) tem os de \(\varphi\), os de \(\psi\) e um par novo; pela hipótese de indução, a igualdade se mantém. \(\blacksquare\)</p></div>
+<h2>7. Sistemas formais</h2>
+<p>Um <strong>sistema formal</strong> consiste em (1) linguagem, (2) axiomas e (3) regras de inferência. Um <em>teorema</em> é a última fórmula de uma derivação; escrevemos \(\vdash\varphi\). Um sistema axiomático clássico para a lógica proposicional (usando só \(\to\) e \(\neg\)), na linha adotada por Mendelson, é:</p>
+\[\begin{aligned}&\text{A1: }\varphi\to(\psi\to\varphi)\\&\text{A2: }(\varphi\to(\psi\to\chi))\to((\varphi\to\psi)\to(\varphi\to\chi))\\&\text{A3: }(\neg\psi\to\neg\varphi)\to((\neg\psi\to\varphi)\to\psi)\end{aligned}\]
+<p>com a única regra <em>modus ponens</em>.</p>
+<div class="proof"><h4>Derivação de \(\vdash p\to p\)</h4><ol><li>\(p\to((p\to p)\to p)\) — A1</li><li>\((p\to((p\to p)\to p))\to((p\to(p\to p))\to(p\to p))\) — A2</li><li>\((p\to(p\to p))\to(p\to p)\) — MP 1, 2</li><li>\(p\to(p\to p)\) — A1</li><li>\(p\to p\) — MP 4, 3 \(\blacksquare\)</li></ol></div>
+<div class="def"><h4>Correção, completude, consistência</h4><p>Um sistema é <strong>correto</strong> se \(\vdash\varphi\) implica \(\models\varphi\); <strong>completo</strong> se \(\models\varphi\) implica \(\vdash\varphi\); <strong>consistente</strong> se não deriva \(\varphi\) e \(\neg\varphi\). A lógica proposicional clássica admite sistemas corretos e completos e é <strong>decidível</strong> (tabelas-verdade). A lógica de primeira ordem admite sistemas corretos e completos, mas não é decidível. Já os teoremas de incompletude de Gödel tratam de <em>teorias</em> consistentes, efetivamente axiomatizadas e capazes de certa aritmética: nelas há sentenças que não se provam nem se refutam. Não há conflito entre “completude da lógica” e “incompletude da aritmética”: são noções distintas de completude.</p></div>
+<h2>8. Importância na matemática, na computação e na ciência de dados</h2>
+<p><strong>Matemática:</strong> a lógica fixa o que é uma prova e permite resultados sobre a própria matemática, como a independência de enunciados em relação a axiomas. <strong>Computação:</strong> circuitos são funções booleanas; condições de programas são fórmulas; verificação formal prova que um sistema satisfaz uma especificação; bancos de dados relacionais têm fundamento na lógica de predicados; resolvedores SAT/SMT atacam planejamento e verificação. <strong>Ciência de dados:</strong> filtros de consulta são conjuntos verdade de predicados; árvores de decisão são disjunções de conjunções (cada caminho é uma conjunção); regras de validação de dados são sentenças quantificadas.</p>
+<div class="ex"><h4>Exemplo: um filtro como fórmula</h4><p>“Clientes que não são (inativos ou inadimplentes)” é \(\neg(I\lor D)\). Por De Morgan, equivale a \(\neg I\land\neg D\): ativos <em>e</em> adimplentes. Escrever \(\neg I\lor\neg D\) selecionaria registros errados.</p></div>
+<h2>Exercícios resolvidos</h2>
+<details><summary>1. Escreva a contraditória de “Todo número primo é ímpar” e decida qual é verdadeira.</summary><p>Forma A, \(\forall x(Pr(x)\to I(x))\); contraditória (O): \(\exists x(Pr(x)\land\neg I(x))\), “existe primo que não é ímpar”. É verdadeira, pois 2 é testemunha.</p></details>
+<details><summary>2. Prove por contraposição: se \(n^2\) é par, então \(n\) é par.</summary><p>Suponha \(n\) ímpar, \(n=2k+1\). Então \(n^2=2(2k^2+2k)+1\), ímpar. Provamos \(\neg Q\to\neg P\), equivalente a \(P\to Q\). \(\blacksquare\)</p></details>
+<details><summary>3. “p q ∨” é uma fórmula da linguagem definida na seção 6?</summary><p>Não. Nenhuma das três cláusulas produz essa sequência. Ela seria bem formada numa notação pós-fixa, que é outra linguagem, com outra sintaxe.</p></details>
+</article><article id="pg-modulo-2"><h2>1. O que é uma proposição?</h2>
+<div class="def"><h4>Definição</h4><p>Uma <strong>proposição</strong> é o conteúdo expresso por uma sentença declarativa que possui exatamente um valor lógico, verdadeiro (V) ou falso (F), numa interpretação fixada.</p></div>
+<p>Três exigências estão embutidas: a sentença deve <em>declarar</em> algo; deve ter <em>ao menos</em> um valor; e <em>no máximo</em> um. Não se exige que <em>saibamos</em> o valor. A conjectura de Goldbach (“todo par maior que 2 é soma de dois primos”) está em aberto, mas, na matemática clássica, é verdadeira ou falsa: é uma proposição.</p>
+<h2>2. Sentenças declarativas</h2>
+<p>Perguntas, ordens, pedidos, exclamações e desejos não declaram que algo é o caso e, por isso, não são avaliáveis como V ou F.</p>
+<div class="scroll"><table class="info"><tr><th>Sentença</th><th>Classificação</th><th>Justificativa</th></tr>
+<tr><td>“2 + 2 = 4”</td><td>Proposição verdadeira</td><td>Declara uma igualdade que vale na aritmética usual.</td></tr>
+<tr><td>“10 é um número ímpar”</td><td>Proposição falsa</td><td>\(10=2\cdot5\), logo é par.</td></tr>
+<tr><td>“Feche a porta!”</td><td>Não é proposição</td><td>É uma ordem: pode ser obedecida, não verdadeira.</td></tr>
+<tr><td>“Que horas são?”</td><td>Não é proposição</td><td>Interrogativa.</td></tr>
+<tr><td>“\(x+2=5\)”</td><td>Sentença aberta</td><td>O valor depende de \(x\).</td></tr>
+<tr><td>“Esta frase é falsa.”</td><td>Não é proposição clássica</td><td>Paradoxo do mentiroso: nenhum valor é consistente.</td></tr>
+<tr><td>“Há um número par primo.”</td><td>Proposição verdadeira</td><td>Testemunha: 2.</td></tr></table></div>
+<h2>3. Sentenças abertas e fechadas</h2>
+<p>Uma <strong>sentença aberta</strong> contém ao menos uma variável livre; uma <strong>sentença fechada</strong> não contém. Há dois caminhos para fechar “\(x+2=5\)”:</p>
+<ul><li><strong>Substituição:</strong> \(x:=3\) gera “\(3+2=5\)” (V); \(x:=7\) gera “\(7+2=5\)” (F).</li><li><strong>Quantificação:</strong> \(\exists x\in\mathbb R\,(x+2=5)\) é V; \(\forall x\in\mathbb R\,(x+2=5)\) é F.</li></ul>
+<p>Identidades como “\((x+1)^2=x^2+2x+1\)” são verdadeiras para todo real, mas, escritas sem quantificador, continuam sendo formalmente abertas. Na prática matemática, subentende-se o \(\forall\).</p>
+<h2>4. Por que nem toda sentença é uma proposição</h2>
+<p>Formalmente, interpretar uma linguagem é dar uma função \(v\) do conjunto das sentenças avaliáveis em \(\{V,F\}\). Uma expressão fica fora do domínio de \(v\) por três razões distintas:</p>
+<ol><li><strong>Categoria:</strong> não há condições de verdade (imperativos, interrogativos).</li><li><strong>Indeterminação:</strong> há variáveis livres; o objeto é uma <em>função</em> de atribuições para \(\{V,F\}\), não um valor.</li><li><strong>Inconsistência:</strong> a autorreferência impede qualquer valor.</li></ol>
+<div class="proof"><h4>Prova de que a frase do mentiroso não admite valor clássico</h4><p>Seja \(L\) a sentença “\(L\) é falsa”, de modo que \(L\) é verdadeira se, e somente se, \(L\) é falsa. Pelo terceiro excluído há dois casos. Se \(v(L)=V\), o que ela diz ocorre, logo \(v(L)=F\). Se \(v(L)=F\), o que ela diz ocorre, logo \(v(L)=V\). Em ambos os casos \(v\) teria dois valores, contra a definição de função. Portanto não existe tal \(v\). \(\blacksquare\)</p></div>
+<h2>5. Valor lógico e verdade</h2>
+<p>Escrevemos \(v(p)=V\) ou \(v(p)=F\). O valor depende da interpretação: “\(\exists x\,(x+5=2)\)” é falsa em \(\mathbb N\) e verdadeira em \(\mathbb Z\). Valor lógico também não se confunde com conhecimento, certeza ou opinião: “o \(10^{100}\)-ésimo dígito decimal de \(\pi\) é 7” tem valor determinado, ainda que não o conheçamos. (Intuicionistas recusam esse passo: para eles, afirmar a verdade exige uma construção.)</p>
+<h2>6. Os princípios clássicos</h2>
+<h3>Princípio da identidade</h3>
+<p>Toda proposição implica a si mesma, e todo objeto é idêntico a si mesmo:</p>\[\models p\to p,\qquad \forall x\,(x=x).\]
+<p>Na prática, exige que um termo conserve o significado ao longo de um argumento. Violá-lo é a falácia do equívoco: “Todo banco é um assento; o Banco Central é um banco; logo é um assento”.</p>
+<h3>Princípio da não contradição</h3>
+\[\models\neg(p\land\neg p)\]<div class="tt" data-expr="¬(p ∧ ¬p)"></div>
+<p>Uma proposição não pode ser verdadeira e falsa na mesma interpretação. Sua importância dedutiva vê-se no <em>princípio da explosão</em>: de \(p\land\neg p\) segue qualquer \(q\), pois \((p\land\neg p)\to q\) é tautologia.</p>
+<div class="proof"><h4>Derivação da explosão</h4><ol><li>\(p\land\neg p\) — premissa</li><li>\(p\) — simplificação, 1</li><li>\(p\lor q\) — adição, 2</li><li>\(\neg p\) — simplificação, 1</li><li>\(q\) — silogismo disjuntivo, 3, 4 \(\blacksquare\)</li></ol></div>
+<h3>Princípio do terceiro excluído</h3>
+\[\models p\lor\neg p\]<div class="tt" data-expr="p ∨ ¬p"></div>
+<p>Não há terceira possibilidade. Ele sustenta demonstrações não construtivas.</p>
+<div class="proof"><h4>Existem irracionais \(a,b\) com \(a^b\) racional</h4><p>Considere \(c=\sqrt2^{\sqrt2}\). Pelo terceiro excluído, \(c\) é racional ou não. Se for, tome \(a=b=\sqrt2\). Se não for, tome \(a=c\), \(b=\sqrt2\): então \(a^b=\sqrt2^{\,2}=2\). Em ambos os casos existem tais números, embora o argumento não diga qual caso ocorre. \(\blacksquare\)</p></div>
+<p>Distinga o <strong>terceiro excluído</strong> (uma fórmula, \(p\lor\neg p\)) da <strong>bivalência</strong> (tese semântica: há exatamente dois valores e cada proposição tem um).</p>
+<h2>7. Proposições simples (atômicas) e compostas (moleculares)</h2>
+<p>Uma proposição <strong>atômica</strong> não contém conectivo lógico; uma <strong>molecular</strong> é formada de outras por conectivos. A negação é molecular, embora tenha um só componente. A análise é relativa à linguagem: em lógica proposicional, “todo número é par ou ímpar” é um átomo; em lógica de predicados revela estrutura interna, \(\forall n(P(n)\lor I(n))\).</p>
+<div class="ex"><h4>Análise</h4><p>“Se 6 é divisível por 2 e por 3, então é divisível por 6.” Átomos: \(p\): 6 é divisível por 2; \(q\): 6 é divisível por 3; \(r\): 6 é divisível por 6. Forma: \((p\land q)\to r\).</p></div>
+<p>Cuidado com falsas compostas: “João e Maria são irmãos” expressa uma relação \(I(j,m)\), e não “João é irmão e Maria é irmã”. E falsas simples: “nem chove nem faz sol” é \(\neg p\land\neg q\).</p>
+<h3>Veritofuncionalidade</h3>
+<p>Um conectivo é veritofuncional quando o valor do composto depende só dos valores dos componentes. “Porque”, “acredita que” e “é necessário que” não são: duas verdades quaisquer não garantem que uma seja causa da outra.</p>
+<h2>8. Sentença, proposição e argumento</h2>
+<ul><li><strong>Sentença:</strong> objeto linguístico, uma sequência de palavras ou símbolos.</li><li><strong>Proposição:</strong> o que uma sentença declarativa diz. “Chove”, “Está chovendo” e “It is raining”, no mesmo contexto, expressam a mesma proposição.</li><li><strong>Argumento:</strong> conjunto de proposições em que algumas (premissas) são oferecidas em apoio de outra (conclusão).</li></ul>
+<p>Proposições são <em>verdadeiras ou falsas</em>; argumentos dedutivos são <em>válidos ou inválidos</em>. Dizer “argumento verdadeiro” é erro de categoria.</p>
+<h2>Exercícios resolvidos</h2>
+<details><summary>1. Classifique: “\(x^2\geq0\)”, “\(\forall x\in\mathbb R,\;x^2\ge0\)”, “Estude!”.</summary><p>Sentença aberta; proposição verdadeira; não proposição (imperativo).</p></details>
+<details><summary>2. Simbolize: “Maria estuda, mas não trabalha”.</summary><p>\(p\): Maria estuda; \(q\): Maria trabalha. Resposta: \(p\land\neg q\). “Mas” acrescenta contraste, que a lógica veritofuncional ignora.</p></details>
+<details><summary>3. “Esta frase é verdadeira” é paradoxal?</summary><p>Não gera contradição: tanto V quanto F são consistentes. O problema é que nada determina qual deles; por isso costuma ser chamada de infundada e excluída da linguagem formal.</p></details>
+</article><article id="pg-modulo-3"><p class="lead">Um conectivo \(n\)-ário clássico é uma função \(\{V,F\}^n\to\{V,F\}\). Há \(2^{2^n}\) deles: 4 unários e 16 binários.</p>
+<h2>1. Negação (¬)</h2>
+<div class="def"><h4>Definição</h4>\[v(\neg p)=V \iff v(p)=F\]</div>
+<p><strong>Leitura:</strong> “não p”, “não é o caso que p”, “é falso que p”.</p><div class="tt" data-expr="¬p"></div>
+<p><strong>Exemplos:</strong> a negação de “hoje é feriado” é “hoje não é feriado”. A negação de “\(x\gt3\)” é “\(x\le3\)” (não “\(x\lt3\)”). <strong>Composta:</strong> \(\neg(p\land\neg q)\).</p>
+<p class="warn"><strong>Erro comum:</strong> confundir negação com oposto. A negação de “a sala está cheia” não é “a sala está vazia”. A negação de “todos passaram” é “alguém não passou”.</p>
+<h2>2. Conjunção (∧)</h2>
+<div class="def"><h4>Definição</h4>\[v(p\land q)=V\iff v(p)=V \text{ e } v(q)=V\]</div>
+<p><strong>Leitura:</strong> “p e q”, “p, mas q”, “p, embora q”, “tanto p quanto q”.</p><div class="tt" data-expr="p ∧ q"></div>
+<p><strong>Exemplos:</strong> “paguei e recebi”; “6 é par e múltiplo de 3” (V); \(2\lt x\land x\lt5\), abreviado \(2\lt x\lt5\). <strong>Composta:</strong> \((p\land q)\land\neg r\).</p>
+<p class="warn"><strong>Erro comum:</strong> atribuir ordem temporal. “Casou e teve um filho” sugere sequência, mas \(p\land q\equiv q\land p\).</p>
+<h2>3. Disjunção inclusiva (∨)</h2>
+<div class="def"><h4>Definição</h4>\[v(p\lor q)=F\iff v(p)=F\text{ e }v(q)=F\]</div>
+<p><strong>Leitura:</strong> “p ou q (ou ambos)”, “e/ou”.</p><div class="tt" data-expr="p ∨ q"></div>
+<p><strong>Exemplos:</strong> “aceita-se RG ou passaporte”; “\(ab=0\) implica \(a=0\lor b=0\)” (reais), incluindo o caso em que ambos são zero; \(3\le3\) significa \(3\lt3\lor3=3\), verdadeiro. <strong>Composta:</strong> \((p\lor q)\to r\).</p>
+<p class="warn"><strong>Erro comum:</strong> supor que “ou” sempre exclui. Em matemática, o padrão é inclusivo.</p>
+<h2>4. Disjunção exclusiva (⊕)</h2>
+<div class="def"><h4>Definição</h4>\[v(p\oplus q)=V\iff v(p)\ne v(q)\]</div>
+<p><strong>Leitura:</strong> “ou p ou q, mas não ambos”.</p><div class="tt" data-expr="p ⊕ q"></div>
+<p><strong>Exemplos:</strong> “o interruptor está ligado ou desligado”; “um inteiro é par ⊕ ímpar”. Em bits, \(1011\oplus0110=1101\). <strong>Composta:</strong> \((p\oplus q)\oplus r\) é verdadeira quando um número <em>ímpar</em> de variáveis é V.</p>
+<p class="warn"><strong>Erro comum:</strong> ler \(p\oplus q\oplus r\) como “exatamente uma das três”. Com \(p=q=r=V\), a expressão é V.</p>
+<div class="tt" data-expr="(p ⊕ q) ⊕ r"></div>
+<h2>5. Condicional (→)</h2>
+<div class="def"><h4>Definição (implicação material)</h4>\[v(p\to q)=F\iff v(p)=V\text{ e }v(q)=F\]<p>\(p\) é o <em>antecedente</em>; \(q\), o <em>consequente</em>.</p></div>
+<div class="tt" data-expr="p → q"></div>
+<p><strong>Leituras:</strong> “se p, então q”; “p somente se q”; “q se p”; “p é condição suficiente para q”; “q é condição necessária para p”; “q sempre que p”; “q, a menos que ¬p”.</p>
+<h3>Por que F → q é verdadeiro?</h3>
+<p>Pense numa promessa: “se você tirar 10, ganha um livro”. Ela só é quebrada se houver 10 e não houver livro. Há também uma razão matemática: queremos que \(\forall n\,(4\mid n\to2\mid n)\) seja verdadeira. Instanciando: \(n=8\) dá V→V; \(n=6\), F→V; \(n=5\), F→F. Todas essas instâncias precisam ser V.</p>
+<h3>Implicação material e causalidade</h3>
+<p>A condicional material não afirma causa, relevância nem sucessão temporal. “Se a Lua é um queijo, então \(2+2=5\)” é verdadeira (antecedente falso). “Se \(2+2=4\), então Brasília é a capital do Brasil” é verdadeira, sem qualquer nexo. Reciprocamente, uma relação estatística ou causal (“se chove, o trânsito piora”) costuma ter exceções e fala de muitos casos, o que a formalização \(p\to q\) sobre um único caso não capta. Os chamados <em>paradoxos da implicação material</em>, como \(\models\neg p\to(p\to q)\) e \(\models q\to(p\to q)\), motivaram lógicas relevantes e condicionais contrafactuais.</p>
+<div class="scroll"><table class="info"><tr><th>Nome</th><th>Fórmula</th><th>Relação com p → q</th></tr><tr><td>Recíproca</td><td>\(q\to p\)</td><td>não equivalente</td></tr><tr><td>Inversa</td><td>\(\neg p\to\neg q\)</td><td>não equivalente (equivale à recíproca)</td></tr><tr><td>Contrapositiva</td><td>\(\neg q\to\neg p\)</td><td>equivalente</td></tr></table></div>
+<p><strong>Exemplo matemático:</strong> “se \(f\) é derivável em \(a\), então é contínua em \(a\)” é teorema; a recíproca é falsa (\(f(x)=|x|\) em 0). <strong>Composta:</strong> \(p\to(q\to r)\equiv(p\land q)\to r\).</p>
+<p class="warn"><strong>Erros comuns:</strong> trocar “somente se” por “se”; concluir a recíproca; negar \(p\to q\) como \(p\to\neg q\). A negação é \(p\land\neg q\).</p>
+<h2>6. Bicondicional (↔)</h2>
+<div class="def"><h4>Definição</h4>\[v(p\leftrightarrow q)=V\iff v(p)=v(q)\]</div>
+<p><strong>Leitura:</strong> “p se, e somente se, q”; “p é necessário e suficiente para q”.</p><div class="tt" data-expr="p ↔ q"></div>
+<p><strong>Exemplos:</strong> “um triângulo é equilátero se, e só se, é equiângulo”; “a turma é aprovada sse a média é ≥ 6”. <strong>Composta:</strong> \((p\leftrightarrow q)\leftrightarrow r\), que <em>não</em> significa “p, q e r têm o mesmo valor” (para isso: \((p\leftrightarrow q)\land(q\leftrightarrow r)\)).</p>
+<p class="warn"><strong>Erro comum:</strong> usar “se” de definição como mera condicional, ou provar só um dos sentidos.</p>
+<h2>7. NAND (↑)</h2>
+<div class="def"><h4>Definição (barra de Sheffer)</h4>\[p\uparrow q\equiv\neg(p\land q)\]</div><div class="tt" data-expr="p ↑ q"></div>
+<p><strong>Leitura:</strong> “não ambos”. <strong>Exemplos:</strong> “não é possível estar em Recife e em Manaus ao mesmo tempo”; “\(x\) não é simultaneamente \(\gt0\) e \(\lt0\)”. <strong>Composta:</strong> \(\neg p\equiv p\uparrow p\); \(p\land q\equiv(p\uparrow q)\uparrow(p\uparrow q)\).</p>
+<p class="warn"><strong>Erro comum:</strong> ler como “nem p nem q”. NAND também não é associativo.</p>
+<h2>8. NOR (↓)</h2>
+<div class="def"><h4>Definição (seta de Peirce)</h4>\[p\downarrow q\equiv\neg(p\lor q)\]</div><div class="tt" data-expr="p ↓ q"></div>
+<p><strong>Leitura:</strong> “nem p nem q”. <strong>Exemplos:</strong> “nem choveu nem ventou”; “\(n\) não é par nem primo” (verdadeiro para 9). <strong>Composta:</strong> \(\neg p\equiv p\downarrow p\); \(p\lor q\equiv(p\downarrow q)\downarrow(p\downarrow q)\).</p>
+<p class="warn"><strong>Erro comum:</strong> confundir com “não p ou não q”, que é NAND.</p>
+<h3>Completude funcional</h3>
+<div class="proof"><h4>Teorema: {¬, ∧, ∨} é funcionalmente completo, e também {↑} e {↓}</h4><p>Dada uma função booleana não identicamente falsa, a disjunção das conjunções que descrevem cada linha verdadeira de sua tabela a representa; a constante falsa é \(p\land\neg p\). Como ¬ e ∧ se escrevem com ↑ (acima) e \(p\lor q\equiv(p\uparrow p)\uparrow(q\uparrow q)\), o conjunto {↑} é completo. O caso de ↓ é dual. \(\blacksquare\)</p></div>
+<p>Já {∧, ∨, →, ↔} <em>não</em> é completo: com todas as variáveis V, qualquer fórmula construída com eles vale V (indução), logo não se obtém ¬p.</p>
+<h2>9. Implicação lógica, equivalência lógica e igualdade</h2>
+<div class="def"><h4>Definições</h4><p>\(\varphi\models\psi\) (implicação lógica): toda valoração que satisfaz \(\varphi\) satisfaz \(\psi\). \(\varphi\equiv\psi\): as duas têm o mesmo valor em toda valoração.</p></div>
+<ul><li>\(\to\) e \(\leftrightarrow\) são símbolos <em>da linguagem</em>; formam fórmulas.</li><li>\(\models\) e \(\equiv\) pertencem à <em>metalinguagem</em>; afirmam algo sobre fórmulas.</li><li>\(=\) relaciona <em>objetos</em> (números, conjuntos). \(2+2=4\) é igualdade; \(p\land q\equiv q\land p\) não diz que as duas sequências de símbolos são a mesma.</li></ul>
+<div class="proof"><h4>Teorema da ligação</h4><p>\(\varphi\models\psi\) sse \(\models\varphi\to\psi\); e \(\varphi\equiv\psi\) sse \(\models\varphi\leftrightarrow\psi\). <em>Prova:</em> \(\varphi\to\psi\) é tautologia sse nenhuma valoração dá \(\varphi=V\) e \(\psi=F\), que é exatamente \(\varphi\models\psi\). A segunda parte aplica a primeira nos dois sentidos. \(\blacksquare\)</p></div>
+<h2>10. Precedência dos operadores</h2>
+<div class="scroll"><table class="info"><tr><th>Prioridade (neste site)</th><th>Operadores</th><th>Agrupamento</th></tr><tr><td>1ª</td><td>¬</td><td>aplica-se ao menor trecho à direita</td></tr><tr><td>2ª</td><td>∧, ↑</td><td>∧ associativo; ↑ exige parênteses em cadeia</td></tr><tr><td>3ª</td><td>∨, ⊕, ↓</td><td>mistura de ⊕ ou ↓ com outro do nível exige parênteses</td></tr><tr><td>4ª</td><td>→</td><td>à direita: p → q → r é p → (q → r)</td></tr><tr><td>5ª</td><td>↔</td><td>à esquerda</td></tr></table></div>
+<p>Convenções variam entre livros, sobretudo quanto a ⊕, ↑ e ↓. Na dúvida, use parênteses.</p>
+<h2>11. Parênteses e formação de expressões</h2>
+<p>\(\neg p\land q\) é \((\neg p)\land q\), diferente de \(\neg(p\land q)\): com \(p=V,q=F\), a primeira é F e a segunda é V. O <strong>conectivo principal</strong> é o último aplicado na construção e determina a forma da fórmula.</p>
+<div class="ex"><h4>Árvore de formação de \(\neg p\lor q\to r\land s\)</h4><pre>        →
+      /   \
+     ∨     ∧
+    / \   / \
+   ¬   q r   s
+   |
+   p</pre></div>
+<h2>Exercícios resolvidos</h2>
+<details><summary>1. Simbolize “Passo somente se estudar” (p: passo; e: estudo).</summary><p>\(p\to e\): estudar é necessário. “Passo se estudar” seria \(e\to p\).</p></details>
+<details><summary>2. Escreva p → q usando apenas ↑.</summary><p>\(p\to q\equiv\neg(p\land\neg q)\equiv p\uparrow(q\uparrow q)\).</p></details>
+<details><summary>3. Mostre que ↑ não é associativo.</summary><p>Tome \(p=F,q=V,r=V\): \((p\uparrow q)\uparrow r=V\uparrow V=F\), enquanto \(p\uparrow(q\uparrow r)=F\uparrow F=V\).</p></details>
+</article><article id="pg-modulo-4"><h2>1. Conceito e finalidade</h2>
+<p>A tabela-verdade lista o valor de uma fórmula em todas as valorações relevantes. Ela decide, em número finito de passos, se uma fórmula é tautologia, se duas são equivalentes e se um argumento proposicional é válido.</p>
+<h2>2. Número de proposições e de linhas</h2>
+<div class="proof"><h4>Teorema: com n variáveis há 2ⁿ linhas</h4><p>Indução em \(n\). Para \(n=1\) há 2 valorações. Se há \(2^k\) para \(k\) variáveis, uma \((k+1)\)-ésima variável pode ser V ou F em cada uma: \(2\cdot2^k=2^{k+1}\). \(\blacksquare\)</p></div>
+<p>Contam-se variáveis <em>distintas</em>: \((p\to q)\land(q\to p)\) tem \(n=2\). O crescimento é exponencial: \(n=10\) dá 1.024 linhas; \(n=30\), mais de um bilhão.</p>
+<h2>3. Construção sistemática</h2>
+<ol><li>Ordene as variáveis.</li><li>Na primeira coluna, escreva \(2^{n-1}\) V seguidos de \(2^{n-1}\) F.</li><li>Em cada coluna seguinte, reduza o bloco à metade, até a última alternar V, F.</li><li>Acrescente uma coluna por subfórmula, das mais internas às externas.</li><li>A última coluna (conectivo principal) é o resultado.</li></ol>
+<p>Equivale a contar em binário de trás para frente, com V = 0 na posição da linha.</p>
+<h2>4. Colunas intermediárias e precedência</h2>
+<p>Cada coluna depende apenas de colunas anteriores. A ordem é a da árvore de formação: parênteses, ¬, ∧, ∨, →, ↔.</p>
+<h2>5. Exemplos resolvidos linha por linha</h2>
+<p>Em cada exemplo, a tabela é seguida da justificativa de todas as células calculadas.</p>
+<h3>5.1 ¬p ∧ q</h3><p>Primeiro \(\neg p\), depois a conjunção. É verdadeira só quando \(p=F\) e \(q=V\).</p><div class="walk" data-expr="¬p ∧ q"></div>
+<h3>5.2 (p ∧ q) → r</h3><p>Só pode ser F se \(p\land q\) for V e \(r\) for F: uma única linha.</p><div class="walk" data-expr="(p ∧ q) → r"></div>
+<h3>5.3 (p ∨ q) ↔ ¬r</h3><p>Compare as colunas \(p\lor q\) e \(\neg r\): V quando coincidem.</p><div class="walk" data-expr="(p ∨ q) ↔ ¬r"></div>
+<h3>5.4 ¬(p → q)</h3><p>Inverte a condicional; verdadeira só em V, F, como \(p\land\neg q\).</p><div class="walk" data-expr="¬(p → q)"></div>
+<h3>5.5 (p → q) ∧ (q → r)</h3><p>Duas condicionais e sua conjunção. Note que, sempre que o resultado é V, \(p\to r\) também é: é o silogismo hipotético.</p><div class="walk" data-expr="(p → q) ∧ (q → r)"></div>
+<h3>5.6 (p ∧ ¬q) ∨ (¬p ∧ q)</h3><p>Verdadeira quando os valores diferem: coincide com \(p\oplus q\).</p><div class="walk" data-expr="(p ∧ ¬q) ∨ (¬p ∧ q)"></div>
+<h2>6. Classificação de fórmulas</h2>
+<div class="def"><h4>Definições</h4><ul><li><strong>Tautologia:</strong> V em todas as valorações (\(\models\varphi\)).</li><li><strong>Contradição:</strong> F em todas.</li><li><strong>Contingência:</strong> V em algumas e F em outras.</li><li><strong>Satisfatível:</strong> V em ao menos uma (tautologia ou contingência).</li><li><strong>Falsificável:</strong> F em ao menos uma.</li></ul></div>
+<div class="proof"><h4>Dualidade</h4><p>\(\varphi\) é tautologia sse \(\neg\varphi\) é insatisfatível. <em>Prova:</em> \(\varphi\) vale V em toda valoração sse \(\neg\varphi\) vale F em toda valoração. \(\blacksquare\) Por isso um resolvedor SAT também prova teoremas.</p></div>
+<h4>Tautologia: lei de Peirce</h4><div class="tt" data-expr="((p → q) → p) → p"></div>
+<h4>Contradição</h4><div class="tt" data-expr="(p ↔ q) ∧ (p ⊕ q)"></div>
+<h4>Contingência</h4><div class="tt" data-expr="p → (q ∧ p)"></div>
+<h2>7. Validade lógica</h2>
+<p>A fórmula <strong>logicamente válida</strong> é a verdadeira em toda interpretação (no caso proposicional, a tautologia). Um <strong>argumento</strong> \(\varphi_1,\dots,\varphi_n\therefore\psi\) é válido sse nenhuma valoração torna todas as premissas V e a conclusão F, isto é, sse \(\models(\varphi_1\land\dots\land\varphi_n)\to\psi\).</p>
+<div class="ex"><h4>Teste de \(p\to q,\;q\to r\therefore p\to r\)</h4><div class="tt" data-expr="((p → q) ∧ (q → r)) → (p → r)"></div><p>Coluna final toda V: argumento válido.</p></div>
+<h3>Método abreviado (refutação)</h3>
+<p>Tente falsificar \((p\to q)\to(\neg q\to\neg p)\). É preciso \(p\to q=V\) e \(\neg q\to\neg p=F\). O segundo exige \(\neg q=V,\ \neg p=F\), isto é, \(q=F,p=V\). Mas então \(p\to q=F\). Contradição: não há valoração falsificadora; é tautologia.</p>
+<h2>8. Equivalência por tabela-verdade</h2>
+<p>\(\varphi\equiv\psi\) sse suas colunas finais coincidem linha a linha, construídas sobre a união das variáveis. Assim, \(p\equiv p\land(q\lor\neg q)\).</p>
+<h2>9. Ferramenta</h2>
+<p><a class="btn" href="#ferramentas">Abrir o gerador de tabelas-verdade</a></p>
+<h2>Exercícios resolvidos</h2>
+<details><summary>1. Quantas linhas tem a tabela de (p → q) ∨ (r ∧ s) ↔ p?</summary><p>Variáveis distintas: p, q, r, s. \(2^4=16\).</p></details>
+<details><summary>2. Classifique (p → q) ∨ (q → p).</summary><p>Para falsificar seria preciso \(p=V,q=F\) e \(q=V,p=F\) ao mesmo tempo. Impossível: tautologia.</p></details>
+<details><summary>3. Quantas funções booleanas há com 3 variáveis?</summary><p>Cada uma das 8 linhas recebe V ou F: \(2^8=256\).</p></details>
+</article><article id="pg-modulo-5"><p class="lead">Uma equivalência \(\varphi\equiv\psi\) permite substituir uma expressão pela outra em qualquer contexto. Cada lei abaixo traz fórmula, significado, exemplos, demonstração e aplicação.</p>
+<h2>Fundamento: substituição de equivalentes</h2>
+<div class="proof"><h4>Teorema da substituição</h4><p>Se \(\alpha\equiv\beta\) e \(\psi\) resulta de \(\varphi\) trocando uma ocorrência de \(\alpha\) por \(\beta\), então \(\varphi\equiv\psi\). <em>Prova (indução em \(\varphi\)):</em> se a ocorrência é \(\varphi\) inteira, é imediato. Senão, ela está dentro de um componente de \(\neg\chi\) ou \(\chi_1\ast\chi_2\); pela hipótese de indução o componente conserva o valor em toda valoração, e conectivos veritofuncionais só dependem desses valores. \(\blacksquare\)</p></div>
+<p><strong>Substituição uniforme:</strong> nas leis, \(p,q,r\) podem ser trocadas por fórmulas quaisquer (a mesma em todas as ocorrências).</p>
+<p><strong>Princípio da dualidade:</strong> numa equivalência escrita só com ¬, ∧, ∨, V, F, trocar ∧↔∨ e V↔F produz outra equivalência. Por isso as leis vêm em pares.</p>
+<h2>Catálogo de leis</h2>
+<div id="catalogo-leis"></div>
+<h2>Como identificar a lei a usar</h2>
+<div class="scroll"><table class="info"><tr><th>Se você vê…</th><th>Tente</th><th>Efeito</th></tr>
+<tr><td>→, ↔ ou ⊕ numa expressão a simplificar</td><td>Condicional, bicondicional, XOR</td><td>reduz a ¬, ∧, ∨</td></tr>
+<tr><td>¬ diante de parênteses</td><td>De Morgan ou negação da condicional</td><td>empurra a negação</td></tr>
+<tr><td>¬¬</td><td>Dupla negação</td><td>encurta</td></tr>
+<tr><td>V ou F</td><td>Identidade, dominação</td><td>elimina constantes</td></tr>
+<tr><td>a mesma subfórmula repetida</td><td>Idempotência</td><td>remove cópia</td></tr>
+<tr><td>A junto de ¬A</td><td>Complemento (às vezes após comutar e associar)</td><td>gera V ou F</td></tr>
+<tr><td>A ∨ (A ∧ B) ou dual</td><td>Absorção</td><td>apaga o termo maior</td></tr>
+<tr><td>fator comum em dois termos</td><td>Distributiva da direita para a esquerda</td><td>fatora</td></tr>
+<tr><td>meta é FNC ou FND</td><td>Distributiva da esquerda para a direita</td><td>expande</td></tr></table></div>
+<p><strong>Estratégia geral:</strong> (1) eliminar conectivos derivados; (2) interiorizar negações; (3) limpar constantes, repetições e complementos; (4) fatorar ou distribuir conforme o objetivo; (5) conferir com tabela-verdade. Se um lado é mais complexo, comece por ele.</p>
+<h3>Três demonstrações guiadas</h3>
+<div class="proof"><h4>Exportação: \((p\land q)\to r\equiv p\to(q\to r)\)</h4>\[\begin{aligned}(p\land q)\to r&\equiv\neg(p\land q)\lor r&&\text{condicional}\\&\equiv(\neg p\lor\neg q)\lor r&&\text{De Morgan}\\&\equiv\neg p\lor(\neg q\lor r)&&\text{associativa}\\&\equiv p\to(q\to r)&&\text{condicional (2×)}\end{aligned}\]</div>
+<div class="proof"><h4>\((p\to r)\land(q\to r)\equiv(p\lor q)\to r\)</h4>\[\begin{aligned}(\neg p\lor r)\land(\neg q\lor r)&\equiv(\neg p\land\neg q)\lor r&&\text{distributiva}\\&\equiv\neg(p\lor q)\lor r&&\text{De Morgan}\\&\equiv(p\lor q)\to r&&\text{condicional}\end{aligned}\]</div>
+<div class="proof"><h4>\((p\land q)\to p\equiv V\)</h4>\[\begin{aligned}\neg(p\land q)\lor p&\equiv(\neg p\lor\neg q)\lor p&&\text{De Morgan}\\&\equiv(p\lor\neg p)\lor\neg q&&\text{comutativa, associativa}\\&\equiv V\lor\neg q\equiv V&&\text{complemento, dominação}\end{aligned}\]</div>
+</article><article id="pg-modulo-6"><h2>1. Álgebra proposicional</h2>
+<p>O quociente das fórmulas pela relação \(\equiv\), com as operações ∧, ∨, ¬ e os elementos V e F, é uma <strong>álgebra de Boole</strong> (a álgebra de Lindenbaum–Tarski). Valem comutatividade, associatividade, distributividade, identidade e complemento; as demais leis podem ser <em>deduzidas</em> delas.</p>
+<div class="proof"><h4>Idempotência a partir de identidade, complemento e distributividade</h4>\[p\equiv p\lor F\equiv p\lor(p\land\neg p)\equiv(p\lor p)\land(p\lor\neg p)\equiv(p\lor p)\land V\equiv p\lor p.\ \blacksquare\]</div>
+<div class="proof"><h4>Absorção</h4>\[p\lor(p\land q)\equiv(p\land V)\lor(p\land q)\equiv p\land(V\lor q)\equiv p\land V\equiv p.\ \blacksquare\]</div>
+<h2>2. Simplificação: o que significa “mais simples”?</h2>
+<p>Em geral, menos ocorrências de variáveis e conectivos. A forma mínima depende da linguagem permitida (\(p\oplus q\) é curta com ⊕ e longa sem ele) e pode não ser única. Simplificar preserva a tabela-verdade: nunca “quase”.</p>
+<h2>3. Resoluções completas</h2>
+<div class="proof"><h4>R1. \(\neg(p\lor(\neg p\land q))\)</h4>\[\begin{aligned}&\equiv\neg p\land\neg(\neg p\land q)&&\text{De Morgan}\\&\equiv\neg p\land(\neg\neg p\lor\neg q)&&\text{De Morgan}\\&\equiv\neg p\land(p\lor\neg q)&&\text{dupla negação}\\&\equiv(\neg p\land p)\lor(\neg p\land\neg q)&&\text{distributiva}\\&\equiv F\lor(\neg p\land\neg q)&&\text{complemento}\\&\equiv\neg p\land\neg q&&\text{identidade}\end{aligned}\]</div>
+<div class="proof"><h4>R2. \((p\to q)\land(p\to\neg q)\)</h4>\[\begin{aligned}&\equiv(\neg p\lor q)\land(\neg p\lor\neg q)&&\text{condicional}\\&\equiv\neg p\lor(q\land\neg q)&&\text{distributiva (fatoração)}\\&\equiv\neg p\lor F&&\text{complemento}\\&\equiv\neg p&&\text{identidade}\end{aligned}\]<p>É a redução ao absurdo: se \(p\) leva a \(q\) e a \(\neg q\), então \(\neg p\).</p></div>
+<div class="proof"><h4>R3. \((p\land q)\lor(p\land\neg q)\lor(\neg p\land q)\)</h4>\[\begin{aligned}&\equiv[p\land(q\lor\neg q)]\lor(\neg p\land q)&&\text{distributiva}\\&\equiv p\lor(\neg p\land q)&&\text{complemento, identidade}\\&\equiv(p\lor\neg p)\land(p\lor q)&&\text{distributiva}\\&\equiv p\lor q&&\text{complemento, identidade}\end{aligned}\]</div>
+<div class="proof"><h4>R4. \([(p\to q)\land p]\to q\) é tautologia (modus ponens)</h4>\[\begin{aligned}&\equiv\neg[(\neg p\lor q)\land p]\lor q&&\text{condicional}\\&\equiv\neg[(\neg p\land p)\lor(q\land p)]\lor q&&\text{distributiva}\\&\equiv\neg(q\land p)\lor q&&\text{complemento, identidade}\\&\equiv\neg q\lor\neg p\lor q&&\text{De Morgan}\\&\equiv V&&\text{complemento, dominação}\end{aligned}\]</div>
+<div class="proof"><h4>R5. Consenso: \((p\land q)\lor(\neg p\land r)\lor(q\land r)\equiv(p\land q)\lor(\neg p\land r)\)</h4>\[\begin{aligned}q\land r&\equiv(q\land r)\land(p\lor\neg p)&&\text{identidade, complemento}\\&\equiv(p\land q\land r)\lor(\neg p\land q\land r)&&\text{distributiva}\end{aligned}\]<p>O primeiro termo é absorvido por \(p\land q\) e o segundo por \(\neg p\land r\). \(\blacksquare\)</p></div>
+<h2>4. Eliminação de condicionais</h2>
+<p>Substitua, de dentro para fora: \(\alpha\to\beta\) por \(\neg\alpha\lor\beta\), e \(\alpha\leftrightarrow\beta\) por \((\neg\alpha\lor\beta)\land(\neg\beta\lor\alpha)\). Cada ↔ duplica seus argumentos; em cadeias longas o tamanho cresce exponencialmente.</p>
+<h2>5. De Morgan generalizado</h2>
+\[\neg\bigwedge_{i=1}^{n}p_i\equiv\bigvee_{i=1}^{n}\neg p_i,\qquad\neg\bigvee_{i=1}^{n}p_i\equiv\bigwedge_{i=1}^{n}\neg p_i.\]
+<div class="proof"><h4>Prova por indução (primeira lei)</h4><p>\(n=2\) é De Morgan. Se vale para \(n\): \(\neg(\bigwedge_{1}^{n}p_i\land p_{n+1})\equiv\neg\bigwedge_1^n p_i\lor\neg p_{n+1}\equiv\bigvee_1^{n+1}\neg p_i\). \(\blacksquare\)</p></div>
+<h2>6. Transformação em expressões equivalentes</h2>
+<div class="ex"><h4>Refatoração de código</h4><p>A condição <code>!(idade &lt; 18 || !temDocumento)</code> é \(\neg(a\lor\neg d)\equiv\neg a\land d\): <code>idade &gt;= 18 &amp;&amp; temDocumento</code>. Em linguagens com avaliação em curto-circuito ou efeitos colaterais, a comutatividade pode alterar o comportamento do programa, mesmo preservando o valor lógico.</p></div>
+<h2>7. Formas normais (visão geral)</h2>
+<p>Toda fórmula é equivalente a uma disjunção de conjunções de literais (FND) e a uma conjunção de disjunções de literais (FNC). O <a href="#modulo-7">Módulo 7</a> desenvolve o assunto.</p>
+<h2>8. Como demonstrar uma equivalência</h2>
+<ul><li><strong>Cadeia algébrica</strong> de um lado ao outro, uma lei por linha.</li><li><strong>Encontro no meio:</strong> reduzir ambos a uma mesma fórmula.</li><li><strong>Dupla implicação:</strong> mostrar \(\alpha\models\beta\) e \(\beta\models\alpha\).</li><li><strong>Para refutar:</strong> exibir uma valoração em que diferem.</li></ul>
+<div class="ex"><h4>Refutação: \((p\to q)\to r\) e \(p\to(q\to r)\)</h4><p>Com \(p=F,q=F,r=F\): a primeira é \(V\to F=F\); a segunda é \(F\to V=V\). Logo não são equivalentes: → não é associativa.</p></div>
+<p><a class="btn" href="#ferramentas">Abrir o simplificador passo a passo</a></p>
+<h2>Exercícios resolvidos</h2>
+<details><summary>1. Simplifique p ∧ (¬p ∨ q).</summary><p>\((p\land\neg p)\lor(p\land q)\equiv F\lor(p\land q)\equiv p\land q\).</p></details>
+<details><summary>2. Prove que ¬p ↔ q ≡ p ⊕ q.</summary><p>\(\neg p\leftrightarrow q\equiv(\neg p\land q)\lor(p\land\neg q)\), que é a definição de \(p\oplus q\).</p></details>
+</article><article id="pg-modulo-7"><h2>1. Literais e cláusulas</h2>
+<div class="def"><h4>Definições</h4><p>Um <strong>literal</strong> é uma variável ou sua negação. Uma <strong>cláusula</strong> é uma disjunção finita de literais. Um <strong>cubo</strong> (ou termo) é uma conjunção finita de literais. A cláusula vazia \(\square\) é falsa; a conjunção vazia de cláusulas é verdadeira.</p></div>
+<h2>2. Forma Normal Negativa (FNN)</h2>
+<p>Usa só ¬, ∧, ∨, e ¬ aparece apenas diante de variáveis. Obtém-se eliminando ⊕, ↑, ↓, ↔, → e aplicando De Morgan e dupla negação.</p>
+<div class="proof"><h4>\(\neg(p\to(q\lor\neg r))\)</h4>\[\neg(\neg p\lor(q\lor\neg r))\equiv\neg\neg p\land\neg(q\lor\neg r)\equiv p\land\neg q\land r.\]</div>
+<h2>3. FND e FNC</h2>
+<div class="def"><h4>Definições</h4>\[\text{FND: }\bigvee_i\Big(\bigwedge_j \ell_{ij}\Big)\qquad\text{FNC: }\bigwedge_i\Big(\bigvee_j \ell_{ij}\Big)\]</div>
+<p>Elas não são únicas: \(p\) e \((p\land q)\lor(p\land\neg q)\) são ambas FND equivalentes.</p>
+<div class="proof"><h4>Teorema de existência</h4><p>Toda fórmula tem FNC e FND equivalentes. <em>Prova:</em> passe à FNN; então, por indução, aplique a distributiva: para a FNC, \(\alpha\lor(\beta\land\gamma)\equiv(\alpha\lor\beta)\land(\alpha\lor\gamma)\). Cada aplicação aproxima as disjunções das folhas, e o processo termina. \(\blacksquare\)</p></div>
+<h2>4. Conversão por equivalências</h2>
+<div class="proof"><h4>FNC e FND de \((p\to q)\to r\)</h4>\[\begin{aligned}&\equiv\neg(\neg p\lor q)\lor r&&\text{condicional}\\&\equiv(p\land\neg q)\lor r&&\text{De Morgan, dupla negação (FND)}\\&\equiv(p\lor r)\land(\neg q\lor r)&&\text{distributiva (FNC)}\end{aligned}\]</div>
+<div class="proof"><h4>FNC de \(p\leftrightarrow(q\land r)\)</h4>\[\begin{aligned}&\equiv(\neg p\lor(q\land r))\land(\neg(q\land r)\lor p)\\&\equiv(\neg p\lor q)\land(\neg p\lor r)\land(p\lor\neg q\lor\neg r)\end{aligned}\]</div>
+<h2>5. Mintermos e maxtermos</h2>
+<p>Com variáveis ordenadas, um <strong>mintermo</strong> é uma conjunção em que cada variável aparece exatamente uma vez; é verdadeiro em uma só linha. Um <strong>maxtermo</strong> é uma disjunção completa; é falso em uma só linha. Adotando 1 = V e 0 = F, o índice é o número binário da linha, e</p>\[M_i\equiv\neg m_i.\]
+<div class="scroll"><table class="info"><tr><th>pqr (índice)</th><th>Mintermo mᵢ</th><th>Maxtermo Mᵢ</th></tr><tr><td>000 (0)</td><td>¬p∧¬q∧¬r</td><td>p∨q∨r</td></tr><tr><td>011 (3)</td><td>¬p∧q∧r</td><td>p∨¬q∨¬r</td></tr><tr><td>101 (5)</td><td>p∧¬q∧r</td><td>¬p∨q∨¬r</td></tr><tr><td>111 (7)</td><td>p∧q∧r</td><td>¬p∨¬q∨¬r</td></tr></table></div>
+<h2>6. Construção por tabela-verdade</h2>
+<p><strong>FND canônica:</strong> um mintermo para cada linha V. <strong>FNC canônica:</strong> um maxtermo para cada linha F, negando as variáveis que valem V na linha. As formas canônicas são únicas a menos da ordem.</p>
+<div class="proof"><h4>Correção da construção</h4><p>O mintermo da linha \(w\) é V exatamente em \(w\). A disjunção dos mintermos das linhas verdadeiras de \(\varphi\) é V em \(v\) sse \(v\) é uma dessas linhas, isto é, sse \(\varphi\) é V em \(v\). Para a FNC, aplique o resultado a \(\neg\varphi\) e negue por De Morgan. \(\blacksquare\)</p></div>
+<h3>Exemplo: função maioria de três</h3><div class="tt" data-expr="(p ∧ q) ∨ (p ∧ r) ∨ (q ∧ r)"></div>
+\[f=\sum m(3,5,6,7)=\prod M(0,1,2,4)\]
+<p>FND canônica: \((\neg p\land q\land r)\lor(p\land\neg q\land r)\lor(p\land q\land\neg r)\lor(p\land q\land r)\). FNC canônica: \((p\lor q\lor r)\land(p\lor q\lor\neg r)\land(p\lor\neg q\lor r)\land(\neg p\lor q\lor r)\). A FND mínima é a expressão dada, com três cubos.</p>
+<h2>7. Aplicações: SAT e computação</h2>
+<p><strong>SAT</strong> pergunta se uma fórmula em FNC é satisfatível. É o primeiro problema demonstrado NP-completo (Cook, 1971; Levin, independentemente). 3-SAT (três literais por cláusula) continua NP-completo; 2-SAT resolve-se em tempo polinomial; satisfatibilidade de FND é trivial (basta um cubo sem par complementar), mas <em>converter</em> para FND pode explodir.</p>
+<h3>Transformação de Tseitin</h3>
+<p>Distribuir pode produzir FNC exponencial. Tseitin introduz uma variável nova por subfórmula, obtendo FNC de tamanho linear que é <em>equissatisfatível</em> (não equivalente). Para \(x\leftrightarrow(p\land q)\): \((\neg x\lor p)\land(\neg x\lor q)\land(x\lor\neg p\lor\neg q)\).</p>
+<h3>DPLL</h3>
+<p>Resolvedores combinam <em>propagação unitária</em> (uma cláusula com um só literal obriga seu valor), escolha de variável e retrocesso; os modernos aprendem cláusulas a partir de conflitos (CDCL).</p>
+<div class="ex"><h4>Exemplo: \((p)\land(\neg p\lor q)\land(\neg q\lor r)\land(\neg r\lor\neg p\lor s)\)</h4><p>Propagação: \(p=V\); então \(q=V\); então \(r=V\); então \(s=V\). Satisfatível, sem nenhuma escolha.</p></div>
+<p><a class="btn" href="#ferramentas">Abrir o conversor de formas normais</a></p>
+<h2>Exercícios resolvidos</h2>
+<details><summary>1. FNC canônica de p → q.</summary><p>Única linha falsa: p=V, q=F. Maxtermo: \(\neg p\lor q\).</p></details>
+<details><summary>2. FND canônica de p ⊕ q.</summary><p>\((p\land\neg q)\lor(\neg p\land q)=\sum m(1,2)\).</p></details>
+<details><summary>3. {p∨q, ¬p∨q, p∨¬q, ¬p∨¬q} é satisfatível?</summary><p>Não. Resolvendo as duas primeiras obtém-se q; as duas últimas, ¬q; resolvendo, a cláusula vazia.</p></details>
+</article><article id="pg-modulo-8"><h2>1. Função proposicional</h2>
+<div class="def"><h4>Definição</h4><p>Dado um domínio \(D\neq\varnothing\), uma <strong>função proposicional</strong> de \(n\) variáveis associa a cada \((a_1,\dots,a_n)\in D^n\) uma proposição \(P(a_1,\dots,a_n)\). Do ponto de vista dos valores, é uma função \(D^n\to\{V,F\}\).</p></div>
+<p>A expressão “\(x\gt5\)” não é V nem F; é um molde que produz proposições.</p>
+<h2>2. Predicados</h2>
+<p>O <strong>predicado</strong> é o símbolo que expressa uma propriedade (aridade 1) ou relação (aridade ≥ 2). Termos (variáveis, constantes, funções) denotam objetos; fórmulas atômicas como \(P(t)\) afirmam algo deles. Não confunda \(f(x)=x+1\), que devolve um objeto, com \(P(x)\), que devolve um valor lógico.</p>
+\[P(x):x\gt5\qquad Q(x):x\text{ é par}\qquad R(x,y):x+y=10\]
+<h2>3. Domínio de discurso</h2>
+<p>É o conjunto dos valores que as variáveis podem assumir. Deve ser declarado, e o predicado deve fazer sentido nele: \(x\gt5\) não se interpreta nos complexos com a ordem usual.</p>
+<h2>4. Conjunto verdade</h2>
+<div class="def"><h4>Definição</h4>\[V_P=\{a\in D:P(a)\text{ é verdadeira}\}\]</div>
+<div class="scroll"><table class="info"><tr><th>Predicado</th><th>D = {1,…,10}</th><th>D = ℤ</th><th>D = {1,3,5}</th></tr><tr><td>P(x): x &gt; 5</td><td>{6,7,8,9,10}</td><td>{6,7,8,…}</td><td>∅</td></tr><tr><td>Q(x): x é par</td><td>{2,4,6,8,10}</td><td>{…,−2,0,2,…}</td><td>∅</td></tr><tr><td>x² = 4</td><td>{2}</td><td>{−2,2}</td><td>∅</td></tr></table></div>
+<h3>Álgebra dos conjuntos verdade</h3>
+\[V_{\neg P}=D\setminus V_P,\quad V_{P\land Q}=V_P\cap V_Q,\quad V_{P\lor Q}=V_P\cup V_Q,\quad V_{P\to Q}=(D\setminus V_P)\cup V_Q.\]
+<div class="proof"><h4>Prova da identidade da conjunção</h4><p>\(a\in V_{P\land Q}\iff P(a)\land Q(a)\) verdadeira \(\iff a\in V_P\) e \(a\in V_Q\iff a\in V_P\cap V_Q\). \(\blacksquare\)</p></div>
+<p>Em \(D=\{1,\dots,10\}\): \(V_{P\land Q}=\{6,8,10\}\); \(V_{P\lor Q}=\{2,4,6,7,8,9,10\}\); \(V_{P\to Q}=\{1,2,3,4,5,6,8,10\}\).</p>
+<h2>5. Explorador de conjunto verdade</h2>
+<div id="explorador"></div>
+<h2>6. Sentenças abertas: satisfatibilidade</h2>
+<p>Uma sentença aberta pode ser <strong>universalmente válida</strong> no domínio (\(V_P=D\)), <strong>impossível</strong> (\(V_P=\varnothing\)) ou <strong>possível</strong> (caso intermediário). “\(x^2\ge0\)” é válida em ℝ; em ℂ a relação ≥ nem está definida para todos os quadrados.</p>
+<h2>7. Variáveis livres e ligadas</h2>
+<p>Uma ocorrência de \(x\) é <strong>ligada</strong> se está no escopo de um quantificador sobre \(x\) (ou de outro operador ligante, como \(\{x:\dots\}\), \(\sum\), \(\int\)); caso contrário, é <strong>livre</strong>.</p>
+<div class="def"><h4>Definição recursiva de variáveis livres</h4><p>\(FV(P(t_1,\dots,t_n))\) = variáveis dos termos; \(FV(\neg\varphi)=FV(\varphi)\); \(FV(\varphi\ast\psi)=FV(\varphi)\cup FV(\psi)\); \(FV(\forall x\varphi)=FV(\exists x\varphi)=FV(\varphi)\setminus\{x\}\).</p></div>
+<p>Em \(\forall x\,R(x,y)\), \(x\) é ligada e \(y\) é livre. Em \((\forall x P(x))\land Q(x)\), a primeira ocorrência é ligada e a segunda, livre. Renomear variável ligada preserva o sentido: \(\forall xP(x)\equiv\forall zP(z)\).</p>
+<h2>8. Substituição</h2>
+<p>\(\varphi[t/x]\) substitui as ocorrências <em>livres</em> de \(x\) por \(t\). A substituição exige que nenhuma variável de \(t\) seja <strong>capturada</strong>.</p>
+<div class="ex"><h4>Captura de variável</h4><p>Em ℕ, \(\varphi(x)=\exists y\,(y\gt x)\) é verdadeira para todo \(x\). Substituir \(x\) por \(y\) ingenuamente dá \(\exists y(y\gt y)\), falsa. Correção: renomear antes, \(\exists z(z\gt x)\), obtendo \(\exists z(z\gt y)\).</p></div>
+<h2>9. Predicados de várias variáveis</h2>
+<p>O conjunto verdade é uma relação em \(D^n\). Para \(R(x,y):x+y=10\) com \(D=\{0,\dots,10\}\): \(V_R=\{(0,10),(1,9),\dots,(10,0)\}\), 11 pares. Atribuir \(x=3\) deixa o predicado unário \(R(3,y)\), com \(V=\{7\}\). Atribuir ambas produz proposição: \(R(3,7)\) é V, \(R(5,6)\) é F.</p>
+<h2>10. De funções proposicionais a proposições</h2>
+<ol><li><strong>Atribuição</strong> de elementos a todas as variáveis livres.</li><li><strong>Quantificação</strong> de todas elas.</li><li><strong>Combinação:</strong> \(\forall x\,R(x,3)\), por exemplo.</li></ol>
+<p>Formalmente, uma estrutura \(\mathcal M\) e uma atribuição \(s\) determinam se \(\mathcal M,s\models\varphi\). Para sentenças (sem variáveis livres) o resultado independe de \(s\).</p>
+<h2>Exercícios resolvidos</h2>
+<details><summary>1. D = {−3,…,3}. Ache o conjunto verdade de x² &lt; 5.</summary><p>\(\{-2,-1,0,1,2\}\).</p></details>
+<details><summary>2. Quais variáveis são livres em ∃y (x &lt; y ∧ ∀x (x ≤ z))?</summary><p>A primeira ocorrência de x é livre; a segunda é ligada; y é ligada; z é livre. \(FV=\{x,z\}\).</p></details>
+<details><summary>3. Se V_P ⊆ V_Q, o que se pode afirmar?</summary><p>Que \(\forall x(P(x)\to Q(x))\) é verdadeira em D, e reciprocamente.</p></details>
+</article><article id="pg-modulo-9"><h2>1. Quantificador universal (∀)</h2>
+<div class="def"><h4>Semântica</h4><p>\(\forall x\,P(x)\) é V em \(D\) sse \(P(a)\) é V para <em>cada</em> \(a\in D\). Se \(D=\{a_1,\dots,a_n\}\): \(\forall xP(x)\equiv P(a_1)\land\dots\land P(a_n)\).</p></div>
+<p><strong>Provar:</strong> tome \(a\) arbitrário e demonstre \(P(a)\). <strong>Refutar:</strong> basta um contraexemplo.</p>
+<h2>2. Quantificador existencial (∃)</h2>
+<div class="def"><h4>Semântica</h4><p>\(\exists x\,P(x)\) é V sse \(P(a)\) é V para <em>algum</em> \(a\in D\). Em domínio finito, é a disjunção das instâncias.</p></div>
+<p><strong>Provar:</strong> exibir testemunha (ou argumento não construtivo). <strong>Refutar:</strong> provar \(\forall x\neg P(x)\).</p>
+<h2>3. Existência única (∃!)</h2>
+\[\exists!x\,P(x)\;\equiv\;\exists x\Big(P(x)\land\forall y\,\big(P(y)\to y=x\big)\Big)\]
+<p>Demonstra-se em duas partes, existência e unicidade.</p>
+<div class="proof"><h4>\(\exists!x\in\mathbb R\,(2x+3=7)\)</h4><p><em>Existência:</em> \(x=2\) satisfaz. <em>Unicidade:</em> se \(2y+3=7\), então \(y=2\). \(\blacksquare\) Já \(\exists!x\in\mathbb R(x^2=25)\) é falsa (±5), mas verdadeira em ℕ.</p></div>
+<h2>4. Domínio de interpretação</h2>
+<div class="scroll"><table class="info"><tr><th>Sentença</th><th>ℕ</th><th>ℤ</th><th>ℚ</th><th>ℝ</th></tr><tr><td>∀x (x ≥ 0)</td><td>V</td><td>F</td><td>F</td><td>F</td></tr><tr><td>∃x (2x = 1)</td><td>F</td><td>F</td><td>V</td><td>V</td></tr><tr><td>∃x (x² = 2)</td><td>F</td><td>F</td><td>F</td><td>V</td></tr><tr><td>∀x ∃y (y &lt; x)</td><td>F</td><td>V</td><td>V</td><td>V</td></tr></table></div>
+<p>(Aqui \(0\in\mathbb N\).) Exige-se \(D\ne\varnothing\) na lógica clássica padrão; assim \(\forall xP(x)\to\exists xP(x)\) é válida.</p>
+<h3>Quantificadores restritos</h3>
+\[\forall x\in A\,P(x)\equiv\forall x(x\in A\to P(x)),\qquad\exists x\in A\,P(x)\equiv\exists x(x\in A\land P(x)).\]
+<p class="warn">Com ∀ usa-se →; com ∃ usa-se ∧. “Algum aluno passou” <strong>não</strong> é \(\exists x(A(x)\to P(x))\): essa fórmula é verdadeira se existir qualquer não aluno.</p>
+<h2>5. Exemplos fundamentais</h2>
+<div class="scroll"><table class="info"><tr><th>Português</th><th>Fórmula</th><th>Valor e justificativa</th></tr><tr><td>Todo número natural é maior ou igual a zero.</td><td>\(\forall n\in\mathbb N\,(n\ge0)\)</td><td>V: 0 é o mínimo de ℕ.</td></tr><tr><td>Existe um número inteiro negativo.</td><td>\(\exists z\in\mathbb Z\,(z\lt0)\)</td><td>V: testemunha −1.</td></tr><tr><td>Todo estudante possui uma matrícula.</td><td>\(\forall x(E(x)\to\exists m(M(m)\land Possui(x,m)))\)</td><td>Depende do modelo. Não exige que a matrícula seja única nem exclusiva.</td></tr><tr><td>Existe um real cujo quadrado é 25.</td><td>\(\exists x\in\mathbb R\,(x^2=25)\)</td><td>V: 5 e −5.</td></tr></table></div>
+<h2>6. Negação de quantificadores</h2>
+\[\neg\forall x\,P(x)\equiv\exists x\,\neg P(x)\qquad\neg\exists x\,P(x)\equiv\forall x\,\neg P(x)\]
+<div class="proof"><h4>Demonstração semântica</h4><p>\(\neg\forall xP(x)\) é V \(\iff\) não é o caso que todo \(a\in D\) satisfaça P \(\iff\) algum \(a\) não satisfaz P \(\iff\exists x\neg P(x)\) é V. Para a segunda, aplique a primeira a \(\neg P\) e negue os dois lados, usando dupla negação. São as leis de De Morgan generalizadas. \(\blacksquare\)</p></div>
+<h3>Negações com restrição</h3>
+\[\neg\forall x(A(x)\to B(x))\equiv\exists x(A(x)\land\neg B(x)),\qquad\neg\exists x(A(x)\land B(x))\equiv\forall x(A(x)\to\neg B(x)).\]
+<p><strong>Negação de ∃!:</strong> \(\neg\exists!xP(x)\equiv\forall x\neg P(x)\lor\exists x\exists y(P(x)\land P(y)\land x\ne y)\): nenhum ou pelo menos dois.</p>
+<div class="proof"><h4>Negar a definição de limite</h4>\[\forall\varepsilon\gt0\,\exists\delta\gt0\,\forall x\,(0\lt|x-a|\lt\delta\to|f(x)-L|\lt\varepsilon)\]<p>Negação:</p>\[\exists\varepsilon\gt0\,\forall\delta\gt0\,\exists x\,(0\lt|x-a|\lt\delta\land|f(x)-L|\ge\varepsilon)\]</div>
+<h2>7. Escopo</h2>
+<p>O escopo é a fórmula à qual o quantificador se aplica. Neste site, ele liga o menor trecho: \(\forall xP(x)\to q\) é \((\forall xP(x))\to q\). Leis válidas:</p>
+\[\forall x(P\land Q)\equiv\forall xP\land\forall xQ,\qquad\exists x(P\lor Q)\equiv\exists xP\lor\exists xQ.\]
+<p>Já \(\forall xP\lor\forall xQ\models\forall x(P\lor Q)\), sem recíproca (em ℕ, todo número é par ou ímpar, mas nem todos são pares nem todos ímpares). E \(\exists x(P\land Q)\models\exists xP\land\exists xQ\), sem recíproca.</p>
+<p>Se \(x\) não é livre em \(q\) e \(D\neq\varnothing\):</p>\[(\forall xP(x))\to q\equiv\exists x(P(x)\to q),\qquad q\to\forall xP(x)\equiv\forall x(q\to P(x)).\]
+<h2>8. Ordem dos quantificadores e aninhamento</h2>
+<p>Quantificadores iguais comutam: \(\forall x\forall y\equiv\forall y\forall x\) e \(\exists x\exists y\equiv\exists y\exists x\). Alternados, em geral não.</p>
+<div class="def"><h4>As duas leituras</h4><p>\(\forall x\exists y\,P(x,y)\): para cada \(x\) há um \(y\), que <em>pode depender de x</em>. \(\exists y\forall x\,P(x,y)\): há um <em>único mesmo y</em> que serve para todos.</p></div>
+<div class="ex"><h4>Em ℤ com P(x,y): x + y = 0</h4><p>\(\forall x\exists y\) é V: escolha \(y=-x\). \(\exists y\forall x\) é F: um \(y\) fixo teria de ser oposto de 0 e de 1.</p></div>
+<div class="ex"><h4>Cotidiano</h4><p>“Toda pessoa tem uma mãe” (∀x∃y) é bem diferente de “há alguém que é mãe de todas as pessoas” (∃y∀x).</p></div>
+<div class="proof"><h4>\(\exists y\forall xP(x,y)\models\forall x\exists yP(x,y)\)</h4><p>Suponha \(b\) com \(P(a,b)\) para todo \(a\). Dado \(a\) arbitrário, \(b\) é um \(y\) com \(P(a,y)\). Logo \(\forall x\exists y\). A recíproca falha pelo exemplo acima. \(\blacksquare\)</p></div>
+<h3>Visualização em domínio finito</h3>
+<p>Represente \(P\) como matriz (linhas x, colunas y). \(\forall x\exists y\): toda linha tem ao menos uma marca. \(\exists y\forall x\): há uma coluna inteiramente marcada. A matriz identidade satisfaz a primeira, não a segunda (se \(|D|\ge2\)).</p>
+<h2>9. Tradução da linguagem natural</h2>
+<ol><li>Fixe o domínio.</li><li>Defina predicados com aridade.</li><li>Identifique quantidade (todo, algum, nenhum, só, exatamente um).</li><li>Escolha → ou ∧.</li><li>Resolva ambiguidades de ordem.</li></ol>
+<div class="scroll"><table class="info"><tr><th>Sentença</th><th>Fórmula</th></tr><tr><td>Nenhum réptil é mamífero.</td><td>\(\forall x(R(x)\to\neg M(x))\)</td></tr><tr><td>Só alunos entram.</td><td>\(\forall x(E(x)\to A(x))\)</td></tr><tr><td>Nem todo primo é ímpar.</td><td>\(\neg\forall x(Pr(x)\to I(x))\)</td></tr><tr><td>Há pelo menos dois sábios.</td><td>\(\exists x\exists y(S(x)\land S(y)\land x\ne y)\)</td></tr><tr><td>Há no máximo um rei.</td><td>\(\forall x\forall y((R(x)\land R(y))\to x=y)\)</td></tr><tr><td>Todo aluno leu algum livro.</td><td>\(\forall x(A(x)\to\exists y(L(y)\land Leu(x,y)))\)</td></tr></table></div>
+<p><a class="btn" href="#quantificadores">Abrir o tradutor de quantificadores</a></p>
+<h2>10. Interpretação e validade</h2>
+<p>Uma sentença é <strong>válida</strong> se é verdadeira em toda estrutura. Para mostrar que não é, construa um contramodelo. Não há tabela-verdade finita que decida validade em primeira ordem (Church–Turing, 1936).</p>
+<h2>Exercícios resolvidos</h2>
+<details><summary>1. Negue ∀x ∈ ℝ ∃y ∈ ℝ (y² = x) e dê o valor.</summary><p>\(\exists x\forall y(y^2\ne x)\). A negação é V: \(x=-1\).</p></details>
+<details><summary>2. Em ℕ, compare ∀x∃y(y &gt; x) e ∃y∀x(y &gt; x).</summary><p>A primeira é V (\(y=x+1\)); a segunda é F, pois exigiria \(y\gt y\).</p></details>
+<details><summary>3. Dê um contramodelo para (∃xP ∧ ∃xQ) → ∃x(P ∧ Q).</summary><p>\(D=\{1,2\}\), \(V_P=\{1\}\), \(V_Q=\{2\}\).</p></details>
+</article><article id="pg-modulo-10"><h2>1. Argumentos, premissas e conclusão</h2>
+<p>Um <strong>argumento</strong> é um par \(\langle\Gamma,\psi\rangle\): premissas \(\Gamma\) e conclusão \(\psi\). Indicadores de premissa: “pois”, “porque”, “dado que”; de conclusão: “logo”, “portanto”.</p>
+<h2>2. Validade e verdade</h2>
+<div class="def"><h4>Definições</h4><p>\(\Gamma\models\psi\): não há interpretação com todas as premissas V e \(\psi\) F. Um argumento é <strong>sólido</strong> se é válido e tem premissas verdadeiras.</p></div>
+<div class="scroll"><table class="info"><tr><th></th><th>Exemplo</th><th>Diagnóstico</th></tr><tr><td>Premissas F, conclusão F</td><td>Todo peixe voa; um gato é peixe; logo, um gato voa.</td><td>válido, não sólido</td></tr><tr><td>Premissas F, conclusão V</td><td>Todo peixe é mamífero; baleia é peixe; logo, baleia é mamífero.</td><td>válido, não sólido</td></tr><tr><td>Premissas V, conclusão V</td><td>Alguns números são pares; logo 2+2=4.</td><td>inválido na forma</td></tr><tr><td>Premissas V, conclusão F</td><td>—</td><td>nunca em argumento válido</td></tr></table></div>
+<h2>3. Dedução</h2>
+<p>\(\Gamma\vdash\psi\) quando há sequência finita terminando em \(\psi\) em que cada linha é premissa, axioma ou obtida por regra. <strong>Teorema da dedução:</strong> \(\Gamma,\alpha\vdash\beta\) sse \(\Gamma\vdash\alpha\to\beta\). A <em>indução</em>, no sentido empírico, é diferente: premissas apenas tornam a conclusão provável.</p>
+<h2>4. Silogismo</h2>
+<p>O silogismo categórico <em>Barbara</em>: \(\forall x(M\to P),\ \forall x(S\to M)\ \therefore\ \forall x(S\to P)\).</p>
+<div class="proof"><h4>Prova</h4><p>Seja \(a\) arbitrário com \(S(a)\). Da segunda premissa, \(M(a)\); da primeira, \(P(a)\). Logo \(S(a)\to P(a)\) para todo \(a\). \(\blacksquare\)</p></div>
+<h2>5. Regras de inferência</h2>
+<p>Regras aplicam-se a <strong>linhas inteiras</strong>; equivalências podem substituir subfórmulas. Cada regra abaixo é acompanhada da tautologia que a justifica.</p>
+<div id="catalogo-regras"></div>
+<h2>6. Demonstrações completas</h2>
+<div class="proof"><h4>D1. Premissas: p → q, ¬q ∨ r, ¬r. Conclusão: ¬p</h4><ol><li>p → q — premissa</li><li>¬q ∨ r — premissa</li><li>¬r — premissa</li><li>¬q — silogismo disjuntivo (2, 3)</li><li>¬p — modus tollens (1, 4)</li></ol></div>
+<div class="proof"><h4>D2. Premissas: (p ∨ q) → r, r → (s ∧ t), p. Conclusão: t</h4><ol><li>(p ∨ q) → r — premissa</li><li>r → (s ∧ t) — premissa</li><li>p — premissa</li><li>p ∨ q — adição (3)</li><li>r — modus ponens (1, 4)</li><li>s ∧ t — modus ponens (2, 5)</li><li>t — simplificação (6)</li></ol></div>
+<div class="proof"><h4>D3. Prova condicional: p → q, q → ¬r ⊢ r → ¬p</h4><ol><li>p → q — premissa</li><li>q → ¬r — premissa</li><li>p → ¬r — silogismo hipotético (1, 2)</li><li>r → ¬p — contraposição e dupla negação (3)</li></ol></div>
+<h2>7. Resolução como método de refutação</h2>
+<p>Para provar \(\Gamma\models\psi\): converta \(\Gamma\cup\{\neg\psi\}\) à FNC e derive a cláusula vazia.</p>
+<div class="proof"><h4>{p → q, q → r} ⊨ p → r</h4><p>Cláusulas: (1) ¬p∨q; (2) ¬q∨r; (3) p; (4) ¬r. Resolvendo: (5) q [1,3]; (6) r [2,5]; (7) □ [4,6]. \(\blacksquare\)</p></div>
+<p>A resolução é correta e <em>refutacionalmente completa</em>: todo conjunto insatisfatível de cláusulas permite derivar □.</p>
+<h2>8. Regras para quantificadores</h2>
+<ul><li><strong>Instanciação universal:</strong> de ∀xP(x), concluir P(t).</li><li><strong>Generalização universal:</strong> de P(a), com a arbitrário (ausente das hipóteses ativas), concluir ∀xP(x).</li><li><strong>Generalização existencial:</strong> de P(t), concluir ∃xP(x).</li><li><strong>Instanciação existencial:</strong> de ∃xP(x), supor P(c) com c <em>novo</em>.</li></ul>
+<p class="warn">Reusar a mesma constante em duas instanciações existenciais “prova” que, havendo um par e um ímpar, há um número par e ímpar.</p>
+<h2>9. Falácias formais</h2>
+<div class="scroll"><table class="info"><tr><th>Falácia</th><th>Forma</th><th>Contraexemplo</th></tr><tr><td>Afirmação do consequente</td><td>p → q, q ∴ p</td><td>p=F, q=V</td></tr><tr><td>Negação do antecedente</td><td>p → q, ¬p ∴ ¬q</td><td>p=F, q=V</td></tr><tr><td>Afirmação de um disjunto</td><td>p ∨ q, p ∴ ¬q</td><td>p=V, q=V</td></tr><tr><td>Conversão ilícita</td><td>∀x(A→B) ∴ ∀x(B→A)</td><td>todo gato é animal</td></tr><tr><td>Termo médio não distribuído</td><td>∀x(A→M), ∀x(B→M) ∴ ∀x(A→B)</td><td>cães e gatos são animais</td></tr><tr><td>Troca de quantificadores</td><td>∀x∃yR ∴ ∃y∀xR</td><td>R(x,y): y = x, dois elementos</td></tr></table></div>
+<div class="tt" data-expr="((p → q) ∧ q) → p"></div>
+<h2>Exercícios resolvidos</h2>
+<details><summary>1. “Se há fogo, há oxigênio. Há oxigênio. Logo há fogo.”</summary><p>Inválido: afirmação do consequente.</p></details>
+<details><summary>2. Derive s de: p, p → (q ∧ r), r → s.</summary><p>MP: q ∧ r; simplificação: r; MP: s.</p></details>
+<details><summary>3. Premissas contraditórias tornam o argumento inválido?</summary><p>Não: tornam-no trivialmente válido (nenhuma interpretação satisfaz as premissas), porém nunca sólido.</p></details>
+</article><article id="pg-modulo-11"><h2>1. Da lógica ao circuito</h2>
+<p>Identificando V com 1 (nível alto) e F com 0, cada fórmula descreve uma função booleana, e cada conectivo, uma <strong>porta lógica</strong>. Na notação da eletrônica: \(A\cdot B\) (E), \(A+B\) (OU), \(\overline A\) (NÃO). A correspondência entre circuitos de chaveamento e álgebra de Boole foi sistematizada por Shannon.</p>
+<h2>2. Portas</h2>
+<div id="portas"></div>
+<h2>3. Simulador</h2>
+<div id="simulador"></div>
+<h2>4. Portas universais</h2>
+<p>NAND e NOR são universais: sozinhas realizam qualquer função booleana.</p>
+<div class="scroll"><table class="info"><tr><th>Função</th><th>Só NAND</th><th>Só NOR</th></tr><tr><td>¬A</td><td>A ↑ A</td><td>A ↓ A</td></tr><tr><td>A ∧ B</td><td>(A ↑ B) ↑ (A ↑ B)</td><td>(A ↓ A) ↓ (B ↓ B)</td></tr><tr><td>A ∨ B</td><td>(A ↑ A) ↑ (B ↑ B)</td><td>(A ↓ B) ↓ (A ↓ B)</td></tr></table></div>
+<p>XOR com quatro NANDs: seja \(m=A\uparrow B\); então \(A\oplus B=(A\uparrow m)\uparrow(B\uparrow m)\).</p>
+<div class="proof"><h4>Verificação</h4><p>\(A\uparrow m\equiv\neg(A\land\neg(A\land B))\equiv\neg(A\land\neg B)\). Analogamente \(B\uparrow m\equiv\neg(B\land\neg A)\). O NAND dos dois é \((A\land\neg B)\lor(B\land\neg A)\). \(\blacksquare\)</p></div>
+<h2>5. Expressões booleanas e síntese</h2>
+<p>Da especificação ao circuito: (1) tabela-verdade; (2) soma de mintermos; (3) minimização (álgebra, mapa de Karnaugh ou Quine–McCluskey); (4) desenho. Uma soma de produtos converte-se diretamente em dois níveis de NAND, por dupla negação e De Morgan: \(AB+CD=\overline{\overline{AB}\cdot\overline{CD}}\).</p>
+<h2>6. Circuitos combinacionais</h2>
+<p>A saída depende somente das entradas atuais. Circuitos com realimentação e memória (flip-flops) são <em>sequenciais</em> e exigem noção de estado.</p>
+<h3>Meio somador</h3>
+\[S=A\oplus B,\qquad C=A\cdot B\]<div data-circ="meio"></div>
+<h3>Somador completo</h3>
+\[S=A\oplus B\oplus C_{in},\qquad C_{out}=AB+C_{in}(A\oplus B)\]<div data-circ="completo"></div>
+<div class="scroll"><table class="tv"><tr><th>A</th><th>B</th><th>Cin</th><th>Cout</th><th>S</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></table></div>
+<h3>Multiplexador 2:1</h3>
+\[Y=\overline S\,D_0+S\,D_1\]<div data-circ="mux"></div>
+<h2>7. Da tabela ao circuito: votação por maioria</h2>
+<p>\(f=\sum m(3,5,6,7)\). Minimizando: duplique \(ABC\) (idempotência) e fatore três pares, obtendo \(f=AB+AC+BC\). São três portas E e uma OU de três entradas.</p><div data-circ="maioria"></div>
+<h3>Mapa de Karnaugh da maioria</h3>
+<div class="scroll"><table class="tv"><tr><th>A \ BC</th><th>00</th><th>01</th><th>11</th><th>10</th></tr><tr><th>0</th><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><th>1</th><td>0</td><td>1</td><td>1</td><td>1</td></tr></table></div>
+<p>A ordem de Gray (00, 01, 11, 10) garante que células vizinhas diferem em um bit; cada grupo de duas células elimina uma variável.</p>
+<h2>Exercícios resolvidos</h2>
+<details><summary>1. Simplifique Y = AB + A¬B + ¬AB.</summary><p>\(Y=A+B\) (mesma resolução R3 do Módulo 6): três E, um OU e dois inversores viram uma porta OU.</p></details>
+<details><summary>2. Expresse XNOR em soma de produtos.</summary><p>\(AB+\overline A\,\overline B\).</p></details>
+<details><summary>3. Qual a saída S e o vai-um de 1 + 1 + 1?</summary><p>3 em binário é 11: Cout = 1, S = 1.</p></details>
+</article><article id="pg-modulo-12"><p class="lead">O banco tem quatro níveis. No modo estudo, cada resposta é corrigida na hora, com resolução e justificativa. No simulado, a correção e a nota aparecem ao final.</p>
+<div id="banco"></div>
+<h2>Questões dissertativas de demonstração</h2>
+<p>Estas não têm correção automática: escreva sua prova e compare com a resolução.</p>
+<details><summary>1. Prove que {¬, →} é funcionalmente completo.</summary><p>\(p\lor q\equiv\neg p\to q\) e \(p\land q\equiv\neg(p\to\neg q)\). Como {¬, ∧, ∨} é completo, {¬, →} também é. \(\blacksquare\)</p></details>
+<details><summary>2. Prove que Γ ∪ {¬ψ} é insatisfatível sse Γ ⊨ ψ.</summary><p>Γ ∪ {¬ψ} é satisfatível sse há interpretação com Γ verdadeiro e ψ falso, que é exatamente a negação de Γ ⊨ ψ. Contrapondo os dois sentidos, segue o resultado. \(\blacksquare\)</p></details>
+<details><summary>3. Prove que ∃x(P(x) → ∀yP(y)) é válida (domínio não vazio).</summary><p>Casos. Se ∀yP(y) é V, qualquer elemento \(a\) torna \(P(a)\to\forall yP(y)\) verdadeira. Se é F, há \(a\) com \(P(a)\) falsa, e a condicional é verdadeira por antecedente falso. \(\blacksquare\)</p></details>
+<details><summary>4. Prove por indução que uma fórmula construída só com ∧ e ∨ vale V quando todas as variáveis valem V.</summary><p>Base: variável vale V. Passo: V∧V = V e V∨V = V. Logo nenhuma tal fórmula equivale a ¬p. \(\blacksquare\)</p></details>
+</article></main>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'local'},startup:{typeset:false,ready(){MathJax.startup.defaultReady();window.mjReady=true;document.dispatchEvent(new Event('mathready'));}}};</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/fol.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body></html>
